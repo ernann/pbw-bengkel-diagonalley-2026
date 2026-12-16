@@ -15,12 +15,9 @@ services:
   phpmyadmin:
     image: phpmyadmin:latest
     restart: unless-stopped
-    depends_on:
-      - db
     environment:
       PMA_HOST: db
       PMA_PORT: 3306
-      UPLOAD_LIMIT: 128M
     networks:
       - internal-net
       - proxy-net
@@ -30,17 +27,17 @@ services:
       context: .
       dockerfile: Dockerfile
     restart: unless-stopped
-    depends_on:
-      - db
     environment:
       CI_ENVIRONMENT: production
       app.baseURL: ${APP_BASE_URL}
-      database.default.hostname: db
-      database.default.database: ${DB_DATABASE}
-      database.default.username: ${DB_USERNAME}
-      database.default.password: ${DB_PASSWORD}
-      database.default.DBDriver: MySQLi
-      database.default.port: 3306
+      DB_HOST: db
+      DB_DATABASE: ${DB_DATABASE}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_DRIVER: MySQLi
+      DB_PORT: 3306
+    depends_on:
+      - db
     networks:
       - internal-net
       - proxy-net

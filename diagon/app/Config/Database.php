@@ -4,29 +4,15 @@ namespace Config;
 
 use CodeIgniter\Database\Config;
 
-/**
- * Database Configuration
- */
 class Database extends Config
 {
-    /**
-     * The directory that holds the Migrations and Seeds directories.
-     */
     public string $filesPath = APPPATH . 'Database' . DIRECTORY_SEPARATOR;
 
-    /**
-     * Lets you choose which connection group to use if no other is specified.
-     */
     public string $defaultGroup = 'default';
 
-    /**
-     * The default database connection.
-     *
-     * @var array<string, mixed>
-     */
     public array $default = [
         'DSN'          => '',
-        'hostname'     => 'localhost',
+        'hostname'     => 'db',
         'username'     => '',
         'password'     => '',
         'database'     => '',
@@ -51,11 +37,6 @@ class Database extends Config
         ],
     ];
 
-    /**
-     * This database connection is used when running PHPUnit database tests.
-     *
-     * @var array<string, mixed>
-     */
     public array $tests = [
         'DSN'         => '',
         'hostname'    => '127.0.0.1',
@@ -84,22 +65,17 @@ class Database extends Config
         ],
     ];
 
-    /**
-     * Initialize database configuration.
-     */
     public function __construct()
     {
         parent::__construct();
 
-        // Read database configuration from Docker environment variables.
-        $this->default['hostname'] = env('database.default.hostname', 'localhost');
-        $this->default['username'] = env('database.default.username', '');
-        $this->default['password'] = env('database.default.password', '');
-        $this->default['database'] = env('database.default.database', '');
-        $this->default['DBDriver'] = env('database.default.DBDriver', 'MySQLi');
-        $this->default['port'] = (int) env('database.default.port', 3306);
+        $this->default['hostname'] = getenv('DB_HOST') ?: 'db';
+        $this->default['username'] = getenv('DB_USERNAME') ?: '';
+        $this->default['password'] = getenv('DB_PASSWORD') ?: '';
+        $this->default['database'] = getenv('DB_DATABASE') ?: '';
+        $this->default['DBDriver'] = getenv('DB_DRIVER') ?: 'MySQLi';
+        $this->default['port'] = (int) (getenv('DB_PORT') ?: 3306);
 
-        // Use the tests database group during automated testing.
         if (ENVIRONMENT === 'testing') {
             $this->defaultGroup = 'tests';
         }
