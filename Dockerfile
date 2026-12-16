@@ -1,29 +1,34 @@
 
 FROM php:8.3-apache
 
-# Install system dependencies and PHP extensions
-RUN apt-get update && apt-get install -y \
+# Install system dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
     libicu-dev \
     libzip-dev \
     libpng-dev \
     libjpeg62-turbo-dev \
     libfreetype6-dev \
     libcurl4-openssl-dev \
+    libonig-dev \
     unzip \
     git \
-    && docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-install -j$(nproc) \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install PHP extensions
+RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install -j2 \
     intl \
     mysqli \
     pdo_mysql \
     mbstring \
     gd \
     zip \
-    curl \
-    && a2enmod rewrite \
-    && rm -rf /var/lib/apt/lists/*
+    curl
 
-# Set Apache document root to CodeIgniter public folder
+# Enable Apache rewrite
+RUN a2enmod rewrite
+
+# Set Apache document root
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 
 RUN sed -ri "s!/var/www/html!${APACHE_DOCUMENT_ROOT}!g" \
