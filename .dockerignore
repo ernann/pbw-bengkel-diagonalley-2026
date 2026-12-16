@@ -1,0 +1,30 @@
+
+# Git
+.git/
+.gitignore
+
+# Environment files
+.env
+**/.env
+
+# Dependencies (akan dipasang melalui Composer di Dockerfile)
+**/vendor/
+**/node_modules/
+
+# CodeIgniter writable temporary files
+**/writable/cache/*
+**/writable/logs/*
+**/writable/session/*
+**/writable/debugbar/*
+
+# Log files
+*.log
+
+# IDE and editor
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini

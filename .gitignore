@@ -1,0 +1,26 @@
+
+# Environment files (jangan upload password ke GitHub)
+.env
+**/.env
+
+# Dependencies
+**/vendor/
+**/node_modules/
+
+# CodeIgniter writable files
+**/writable/cache/*
+**/writable/logs/*
+**/writable/session/*
+**/writable/debugbar/*
+
+# Log files
+*.log
+
+# IDE and editor
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini

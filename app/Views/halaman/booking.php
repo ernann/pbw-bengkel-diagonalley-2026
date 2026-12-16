@@ -1,0 +1,23 @@
+<?= panel('Jadwalkan servis', 'bi-calendar2-plus') ?>
+<form method="post" action="<?= site_url('aksi/booking') ?>" class="row g-3">
+  <?= token() ?>
+  <div class="col-12"><label class="form-label" for="kendaraan_id">Kendaraan</label>
+    <select class="form-select" name="kendaraan_id" id="kendaraan_id">
+      <?php foreach ($kendaraan as $k): ?><option value="<?= (int) $k['id'] ?>"><?= esc($k['plat_nomor'] . ' · ' . $k['merek_model']) ?></option><?php endforeach ?>
+      <option value="0">+ Kendaraan baru (isi di bawah)</option>
+    </select></div>
+  <div class="col-md-6"><label class="form-label" for="plat">Plat nomor (kendaraan baru)</label><input class="form-control" id="plat" name="plat" value="<?= old('plat') ?>" placeholder="B 1234 ABC"></div>
+  <div class="col-md-6"><label class="form-label" for="merek">Merek dan model (kendaraan baru)</label><input class="form-control" id="merek" name="merek" value="<?= old('merek') ?>" placeholder="Toyota Avanza"></div>
+  <div class="col-md-6"><label class="form-label" for="tglBooking">Tanggal</label><input class="form-control" type="date" id="tglBooking" name="tgl" data-url="<?= site_url('booking') ?>" value="<?= esc($tgl) ?>" min="<?= date('Y-m-d') ?>" required></div>
+  <div class="col-md-6"><label class="form-label" for="slotJam">Jam</label>
+    <select class="form-select" id="slotJam" name="slot_id" required>
+      <option value="">Pilih jam</option>
+      <?php foreach ($slot as $s): $mati = $s['penuh'] || $s['lewat']; ?>
+        <option value="<?= (int) $s['id'] ?>" <?= $mati ? 'disabled' : '' ?>><?= esc($s['jam']) ?><?= $s['penuh'] ? ' (penuh)' : ($s['lewat'] ? ' (lewat)' : '') ?></option>
+      <?php endforeach ?>
+    </select></div>
+  <div class="col-12"><label class="form-label" for="keluhan">Keluhan</label><textarea class="form-control" id="keluhan" name="keluhan" rows="3" required><?= old('keluhan') ?></textarea></div>
+  <div class="col-md-4"><label class="form-label" for="prioritas">Tingkat urgensi</label><select class="form-select" id="prioritas" name="prioritas"><option>Normal</option><option>Urgent</option></select></div>
+  <div class="col-12"><button class="btn btn-primary"><i class="bi bi-send"></i> Kirim booking</button></div>
+</form>
+<?= tutup() ?>

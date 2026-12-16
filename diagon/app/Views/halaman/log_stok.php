@@ -1,0 +1,1 @@
+<?= tabel(['Waktu', 'Sparepart', 'Jenis', 'Jumlah', 'Referensi', 'Oleh'], array_map(fn ($l) => [tgl($l['created_at']), esc($l['sparepart']), esc($l['jenis']), (int) $l['jumlah'], esc($l['no_wo'] ?? 'Pengadaan'), esc($l['oleh'] ?? '-')], $log)) ?>
